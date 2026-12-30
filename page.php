@@ -1,5 +1,9 @@
-<?php get_header() ?>
-<?php get_template_part('frontend/views/layout/header') ?>
-<?php get_template_part('frontend/views/pages/page') ?>
-<?php get_template_part('frontend/views/layout/footer') ?>
-<?php get_footer() ?>
+<?php
+/**
+ * Normale Unterseiten, zum Beispiel Impressum und Datenschutz.
+ */
+get_header();
+get_template_part('frontend/views/layout/header');
+get_template_part('frontend/views/pages/page');
+get_template_part('frontend/views/layout/footer');
+get_footer();

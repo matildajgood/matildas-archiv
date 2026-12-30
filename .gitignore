@@ -1,1 +1,15 @@
+# Editor und Betriebssystem
 .idea
+.vscode
+.DS_Store
+
+# Zugangsdaten gehören nie ins Repository
+.env
+.env.*
+config.php
+wp-config.php
+
+# Erzeugte Dateien
+*.log
+*.zip
+node_modules

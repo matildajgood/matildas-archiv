@@ -1,10 +1,9 @@
 <!DOCTYPE html>
-<html lang="<?php bloginfo('language') ?>">
+<html <?php language_attributes() ?>>
 <head>
     <meta charset="<?php bloginfo('charset') ?>">
-    <link rel="stylesheet" href="<?= get_template_directory_uri() ?>/frontend/styles/main.css">
-    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-    <title><?php bloginfo('name') ?></title>
-    <?php wp_head(); ?>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <?php wp_head(); // Hier fügt WordPress Seitentitel, CSS und JavaScript ein (siehe backend/init/_theme.php) ?>
 </head>
-<body>
+<body <?php body_class() ?>>
+<?php wp_body_open() ?>

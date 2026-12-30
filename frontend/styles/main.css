@@ -1,85 +1,58 @@
-@import "_fonts.css";
-@import "_resets.css";
-
-/* Definition of base styles. */
+/* Farben, Schriften und Abstände aus Figma. Die Namen sind gleich wie dort. */
 :root {
-    /* colors */
-    --color-white: #ffffff;
-    --color-black: #000000;
-    --color-accent: #ff0000;
-    /* gaps & sizes */
-    --gap-around: 40px;
-    /* fonts */
-    --font-h1: normal 64px/120% serif;
+    /* Farben */
+    --leinen: #b9afa0;
+    --potting-soil: #462e24;
+    --cerulean-blue: #a4bcd4;
+    --sceptre-red: #490b0c;
+    --transparent-yellow: #f3e5c2;
+    --java-brown: #1d120e;
+
+    /* Farbrollen: wofür eine Farbe gebraucht wird */
+    --color-page: var(--leinen);
+    --color-text: var(--java-brown);
+    --color-button: var(--java-brown);
+    --color-button-text: var(--leinen);
+    --color-folder-ueber-mich: var(--potting-soil);
+    --color-folder-ueber-mich-text: var(--transparent-yellow);
+    --color-folder-produktionen: var(--cerulean-blue);
+    --color-folder-produktionen-text: var(--java-brown);
+    --color-folder-social-media: var(--sceptre-red);
+    --color-folder-social-media-text: var(--cerulean-blue);
+    --color-folder-journalismus: var(--transparent-yellow);
+    --color-folder-journalismus-text: var(--sceptre-red);
+    --color-folder-kontakt: var(--java-brown);
+    --color-folder-kontakt-text: var(--transparent-yellow);
+
+    /* Schriften */
+    --font-title: 'Instrument Serif', serif;
+    --font-text: 'Urbanist', sans-serif;
+
+    /* Abstände */
+    --space-4: 4px;
+    --space-8: 8px;
+    --space-12: 12px;
+    --space-14: 14px;
+    --space-16: 16px;
+    --space-18: 18px;
+    --space-20: 20px;
+    --space-24: 24px;
+    --space-28: 28px;
+    --space-40: 40px;
+    --space-52: 52px;
+    --space-92: 92px;
+    --space-110: 110px;
+    --space-140: 140px;
 }
 
-/* Styling of all available layout components. */
-[data-layout="header"] {
-    padding: var(--gap-around);
-    background-color: var(--color-accent);
-    position: sticky;
-    top: 0;
-    z-index: 100;
-}
-[data-layout="footer"] {
-    padding: var(--gap-around);
-    background-color: var(--color-accent);
+body {
+    background-color: var(--color-page);
+    color: var(--color-text);
+    font: 400 20px/1.5 var(--font-text);
 }
 
-/* Styling of all available page components. */
-[data-page] {
-    width: 100%;
-    height: 100%;
+/* Das Aussehen der einzelnen Bereiche folgt in Schritt 4. */
+img {
+    max-width: 100%;
+    height: auto;
 }
-
-/* Styling of all available module components. */
-[data-module] {
-    overflow: clip;
-    position: relative;
-    width: 100%;
-}
-[data-module="example"] {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    & > .image {
-        position: absolute;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        inset: 0;
-    }
-    & > .title {
-        position: relative;
-        color: white;
-        font: var(--font-h1);
-        text-align: center;
-    }
-}
-
-/* Styling of all available teaser components. */
-
-/* Styling of utility classes, can be added anywhere in the project. */
-
-/* BREAKPOINT: 3xl */
-@media (max-width: 1514px) {}
-
-/* BREAKPOINT: xl */
-@media (max-width: 1280px) {}
-
-/* BREAKPOINT: lg */
-@media (max-width: 1024px) {}
-
-/* BREAKPOINT: md */
-@media (max-width: 768px) {}
-
-/* BREAKPOINT: sm */
-@media (max-width: 640px) {}
-
-/* BREAKPOINT: xs */
-@media (max-width: 425px) {}
-
-/* BREAKPOINT: xxs */
-@media (max-width: 400px) {}

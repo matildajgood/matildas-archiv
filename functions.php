@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/backend/init/index.php';
+require_once __DIR__ . '/backend/init/_theme.php';
 require_once __DIR__ . '/backend/helpers/index.php';
 require_once __DIR__ . '/backend/nav/index.php';
 require_once __DIR__ . '/backend/cpt/index.php';

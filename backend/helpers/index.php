@@ -37,11 +37,10 @@ function get_media_by_id(int|string $id, string $size = 'm'): false|array
 function get_menu_by_slug(string $slug): array
 {
     $theme_locations = get_nav_menu_locations();
-    if (!array_key_exists($slug, $theme_locations)) {
+    if (empty($theme_locations[$slug])) {
         return [];
     }
-    $menu_obj = get_term($theme_locations[$slug], 'nav_menu');
-    $menu = wp_get_nav_menu_items($menu_obj->name) ?: [];
+    $menu = wp_get_nav_menu_items($theme_locations[$slug]) ?: [];
     $items = [];
     foreach ($menu as $item) {
         $items[] = [
@@ -52,4 +51,10 @@ function get_menu_by_slug(string $slug): array
         ];
     }
     return $items;
+}
+
+// -> Prüfen, ob das Plugin Carbon Fields aktiv ist
+function is_carbon_fields_active(): bool
+{
+    return function_exists('carbon_get_post_meta');
 }

@@ -8,5 +8,6 @@
 */
 
 add_action('init', function () {
-    // require_once __DIR__ . '/_taxonomy.php';
+    require_once __DIR__ . '/_work_type.php';
+    require_once __DIR__ . '/_work_company.php';
 }, 0);
