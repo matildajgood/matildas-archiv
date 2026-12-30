@@ -49,6 +49,9 @@
     --space-92: 92px;
     --space-110: 110px;
     --space-140: 140px;
+
+    /* Bewegung */
+    --ease: cubic-bezier(.22, 1, .36, 1);
 }
 
 body {
@@ -59,6 +62,10 @@ body {
 a {
     color: inherit;
     text-decoration: none;
+}
+button {
+    border: 0;
+    cursor: pointer;
 }
 ul {
     list-style: none;
@@ -79,6 +86,7 @@ h1, h2, h3 {
     --folder-text: var(--color-folder-produktionen-text);
     --tab-left: 0;
     --title-indent: 0;
+    --content-top: var(--space-18);
     position: relative;
     scroll-margin-top: calc(var(--tab-height) + var(--space-16));
     background: var(--folder) url('../assets/images/leinen.png') 0 0 / 384px;
@@ -135,15 +143,23 @@ h1, h2, h3 {
 .folder-tab span {
     position: relative;
 }
+/* Grössere Klickfläche: 8px über dem Reiter gehören auch dazu */
+.folder-tab::before {
+    content: '';
+    position: absolute;
+    inset: -8px 0 0;
+}
 .folder-tab:focus-visible {
     outline: none;
 }
-.folder-tab:focus-visible span {
-    outline: 3px solid currentColor;
-    outline-offset: 2px;
+.folder-tab:focus-visible::after {
+    content: '';
+    position: absolute;
+    inset: 5px 36px;
+    border: 3px solid currentColor;
 }
 .folder-content {
-    padding: var(--space-18) var(--page-padding) var(--space-140);
+    padding: var(--content-top) var(--page-padding) var(--space-140);
 }
 .folder-title {
     position: relative;
@@ -176,6 +192,85 @@ h1, h2, h3 {
 }
 .text p + p {
     margin-top: var(--space-28);
+}
+
+/* ---------- Mappen öffnen und schliessen ---------- */
+
+/* Nur mit JavaScript (Klasse «js»), sonst bleiben alle Mappen offen */
+.js .folder:has(> button.folder-tab):not(.overlay) {
+    & .folder-body {
+        display: grid;
+        grid-template-rows: 0fr;
+        min-height: calc(var(--strip) + var(--lift));
+    }
+    & .folder-content {
+        min-height: 0;
+        overflow: clip;
+        padding-block: 0;
+        opacity: 0;
+        visibility: hidden;
+    }
+    &:not([data-open]) {
+        cursor: pointer;
+    }
+    &[data-open] .folder-body {
+        grid-template-rows: 1fr;
+    }
+    &[data-open] .folder-content {
+        padding-block: var(--content-top) var(--space-140);
+        opacity: 1;
+        visibility: visible;
+    }
+}
+/* Hover, Fokus und Klick heben die geschlossene Mappe an, Kontakt hebt sich über den Reiter */
+.js .folder {
+    --strip: 102px;
+    --lift: 0px;
+    margin-top: calc(-1 * var(--lift));
+}
+.js [data-module="contact"] .folder-content {
+    padding-top: calc(84px + var(--lift));
+}
+@media (prefers-reduced-motion: no-preference) {
+    .js.is-ready .folder {
+        transition: margin-top .2s ease-out;
+
+        & .folder-body {
+            transition: grid-template-rows .3s var(--ease), min-height .2s ease-out;
+        }
+        & .folder-content {
+            transition: padding .3s var(--ease), opacity .3s var(--ease), visibility .3s;
+        }
+        &[data-open] .folder-body,
+        &[data-open] .folder-content {
+            transition-duration: .4s;
+        }
+    }
+    @media (hover: hover) {
+        .js [data-module]:has(> button.folder-tab):not([data-open]):hover,
+        .js [data-module="contact"]:has(> .folder-tab:hover) {
+            --lift: 8px;
+        }
+    }
+    .js [data-module]:not([data-open]):has(> .folder-tab:focus-visible) {
+        --lift: 8px;
+    }
+    .js [data-module]:has(> button.folder-tab):not([data-open]):active,
+    .js [data-module="contact"]:has(> .folder-tab:active) {
+        --lift: 3px;
+    }
+}
+/* Reduzierte Bewegung: der Inhalt wird nur eingeblendet */
+@media (prefers-reduced-motion: reduce) {
+    .js.is-ready .folder[data-open] .folder-content {
+        animation: fade-in .2s ease-out;
+    }
+}
+@keyframes fade-in {
+    from { opacity: 0; }
+}
+@keyframes fade-out {
+    to { opacity: 0; }
 }
 
 /* ---------- Layout ---------- */
@@ -236,9 +331,8 @@ h1, h2, h3 {
     }
 }
 [data-module="about"] {
-    & .folder-content {
-        padding-top: 50px;
-    }
+    --content-top: 50px;
+
     & .about {
         display: flex;
         align-items: flex-end;
@@ -410,6 +504,9 @@ h1, h2, h3 {
         width: 100%;
         height: auto;
     }
+    &[hidden] {
+        display: none;
+    }
     & > .title {
         grid-area: title;
         max-width: 700px;
@@ -445,4 +542,105 @@ h1, h2, h3 {
     & > .title {
         max-width: 980px;
     }
+}
+
+/* ---------- Overlay ---------- */
+
+/* Der Hintergrund bleibt stehen, solange ein Overlay offen ist */
+html:has(dialog[open]) {
+    overflow: hidden;
+
+    /* So breit wie der Scrollbalken, damit die Seite dahinter nicht springt */
+    & body {
+        padding-right: var(--scrollbar, 0);
+    }
+}
+.overlay.folder[data-color] {
+    --tab-left: 48px;
+}
+.overlay {
+    --panel-height: min(861px, 100dvh - var(--tab-height) - 2 * var(--space-40));
+    /* Auf niedrigen Bildschirmen wird der Titel kleiner, damit mehr Platz hat */
+    --size-work-title: clamp(80px, (100dvh - 598px) / 2.85, 130px);
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    background: none;
+
+    &[open] {
+        display: grid;
+        place-items: center;
+        animation: fade-in .2s ease-out;
+    }
+    &.is-closing {
+        animation: fade-out .2s ease-out forwards;
+    }
+    &::backdrop {
+        background: none;
+    }
+    /* Abdunklung */
+    &::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        background-color: var(--java-brown);
+        opacity: .78;
+    }
+}
+.overlay-panel {
+    position: relative;
+    width: min(1200px, 100% - 240px);
+    margin-top: var(--tab-height);
+    background: var(--folder) url('../assets/images/leinen.png') 0 0 / 384px;
+
+    & .close {
+        position: absolute;
+        z-index: 1;
+        top: var(--space-40);
+        right: 48px;
+    }
+}
+.overlay-content {
+    height: var(--panel-height);
+    padding: var(--space-40) 48px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    & .work-detail > .title {
+        margin-top: 60px;
+    }
+    & .work-detail img {
+        width: auto;
+        max-width: 100%;
+        max-height: calc(var(--panel-height) - 2 * var(--space-40));
+    }
+}
+.arrow {
+    position: absolute;
+    top: calc(50% - 5px);
+    width: 56px;
+    height: 56px;
+    background-color: var(--transparent-yellow);
+    color: var(--java-brown);
+
+    & svg {
+        display: block;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+    }
+    &:focus-visible {
+        outline-color: var(--transparent-yellow);
+    }
+}
+.arrow.previous {
+    left: 32px;
+}
+.arrow.next {
+    right: 32px;
 }

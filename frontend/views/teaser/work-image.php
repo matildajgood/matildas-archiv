@@ -3,7 +3,7 @@
 $work = $args['work'];
 $label = implode(', ', array_filter([$work['company'], $work['date']]));
 ?>
-<a class="work-image" href="<?= esc_url($work['url']) ?>">
+<a class="work-image" href="<?= esc_url($work['url']) ?>" data-work="<?= esc_attr('arbeit-' . $work['slug']) ?>">
     <span class="image">
         <?php render_image($work['image']) ?>
         <?php if ($work['credit']): ?><span class="credit"><?= esc_html($work['credit']) ?></span><?php endif ?>
