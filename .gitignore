@@ -13,3 +13,33 @@ wp-config.php
 *.log
 *.zip
 node_modules
+
+# Upload-Erweiterungen (FTP/SFTP)
+sftp.json
+sftp-config.json
+.ftpconfig
+.ftppass
+
+# Kopien der WordPress-Konfiguration und Passwortdateien
+wp-config.php.*
+wp-config-*.php
+.htpasswd
+
+# Schlüsseldateien
+*.pem
+*.key
+*.ppk
+id_rsa*
+id_ed25519*
+
+# Datenbank-Exporte und Backups
+*.sql
+*.sql.gz
+*.bak
+*.tar.gz
+*.wpress
+*.daf
+updraft/
+backups-dup-lite/
+backups-dup-pro/
+wp-snapshots/
