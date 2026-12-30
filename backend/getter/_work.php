@@ -7,14 +7,20 @@ function get_work(int $id): array
     $types = get_the_terms($id, 'work_type') ?: [];
     $companies = get_the_terms($id, 'work_company') ?: [];
     $date = $field('date') ? strtotime($field('date')) : false;
-    $is_article = $types && $types[0]->slug === 'journalismus';
+    $type = $types[0]->slug ?? '';
+    // Mappe, in der die Arbeit liegt: Farbe (und Sprungmarke) und Name
+    $folders = [
+        'produktion' => ['key' => 'produktionen', 'label' => 'Produktionen'],
+        'social-media' => ['key' => 'social-media', 'label' => 'Social Media'],
+        'journalismus' => ['key' => 'journalismus', 'label' => 'Journalismus'],
+    ];
 
     return [
         'id' => $id,
         'slug' => get_post_field('post_name', $id),
         'title' => get_the_title($id),
         'url' => get_permalink($id),
-        'type' => $types[0]->slug ?? '',
+        'folder' => $folders[$type] ?? $folders['produktion'],
         'company' => implode(', ', wp_list_pluck($companies, 'name')),
         'date' => $date ? gmdate($field('date_year_only') ? 'Y' : 'd.m.Y', $date) : '',
         'image' => $field('preview_image') ? get_media_by_id($field('preview_image'), 'l') : false,
@@ -22,7 +28,7 @@ function get_work(int $id): array
         'role' => $field('role'),
         'text' => $field('text'),
         'link' => $field('original_link'),
-        'link_label' => $is_article ? 'Artikel lesen' : 'Original ansehen',
+        'link_label' => $type === 'journalismus' ? 'Artikel lesen' : 'Original ansehen',
     ];
 }
 

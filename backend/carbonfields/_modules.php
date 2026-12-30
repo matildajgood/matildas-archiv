@@ -27,8 +27,9 @@ Container::make('post_meta', 'Module')
                     ->set_min(1)
                     ->set_max(1),
                 Field::make('select', 'layout', 'Darstellung')->set_options([
-                    'images' => 'Bilder',
-                    'list' => 'Liste',
+                    'reels' => 'Bilder im Hochformat (Produktionen)',
+                    'images' => 'Bilder versetzt (Social Media)',
+                    'list' => 'Liste (Journalismus)',
                 ]),
                 Field::make('select', 'color', 'Farbe der Mappe')->set_options([
                     'produktionen' => 'Blau (Produktionen)',

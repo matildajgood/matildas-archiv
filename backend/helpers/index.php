@@ -25,6 +25,8 @@ function get_media_by_id(int|string $id, string $size = 'm'): false|array
     $image = wp_get_attachment_image_src($id, $size);
     if ($image) {
         $data['src'] = $image[0];
+        $data['width'] = $image[1];
+        $data['height'] = $image[2];
         $data['type'] = 'image';
     } else {
         $data['src'] = wp_get_attachment_url($id);
@@ -57,4 +59,20 @@ function get_menu_by_slug(string $slug): array
 function is_carbon_fields_active(): bool
 {
     return function_exists('carbon_get_post_meta');
+}
+
+// -> Ein Bild als <img> ausgeben. Breite und Höhe verhindern, dass die Seite beim Laden springt
+function render_image(array|false $image, string $class = ''): void
+{
+    if (!$image) {
+        return;
+    }
+    $size = !empty($image['width']) ? sprintf(' width="%d" height="%d"', $image['width'], $image['height']) : '';
+    printf(
+        '<img class="%s" src="%s" alt="%s"%s loading="lazy">',
+        esc_attr($class),
+        esc_url($image['src']),
+        esc_attr($image['alt']),
+        $size
+    );
 }
