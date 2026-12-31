@@ -17,13 +17,15 @@ function showWork(work) {
     const dialog = work.closest('dialog');
     getWorks(dialog).forEach((other) => { other.hidden = other !== work; });
     dialog.setAttribute('aria-labelledby', work.querySelector('.title').id);
-    dialog.querySelector('.overlay-content').scrollTop = 0;
     dialog.classList.remove('is-closing');
     if (!dialog.open) {
         const scrollbar = window.innerWidth - document.documentElement.clientWidth;
         document.documentElement.style.setProperty('--scrollbar', `${scrollbar}px`);
         dialog.showModal();
     }
+    // Oben anfangen: am Desktop scrollt der Inhalt, am Handy das ganze Overlay
+    dialog.scrollTop = 0;
+    dialog.querySelector('.overlay-content').scrollTop = 0;
     document.title = `${work.querySelector('.title').textContent} – ${pageTitle}`;
 }
 
